@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Бриф Студии 12</title>
+<title>Party Bus · Бриф Студии 12</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iI2VjZmYyOSIvPjxwYXRoIGZpbGw9IiMxMTEyMGYiIGQ9Ik01IDlRNSA0IDEwIDRIMjJRMjcgNCAyNyA5VjIzUTI3IDI1IDI1IDI1VjI4SDIxVjI1SDExVjI4SDdWMjVRNSAyNSA1IDIzWiIvPjxnIGZpbGw9IiNlY2ZmMjkiPjxyZWN0IHg9IjgiIHk9IjEwIiB3aWR0aD0iMTYiIGhlaWdodD0iOCIgcng9IjEuNSIvPjxyZWN0IHg9IjEyIiB5PSI2IiB3aWR0aD0iOCIgaGVpZ2h0PSIyIiByeD0iMSIvPjxjaXJjbGUgY3g9IjEwIiBjeT0iMjEuNSIgcj0iMS43Ii8+PGNpcmNsZSBjeD0iMjIiIGN5PSIyMS41IiByPSIxLjciLz48L2c+PC9zdmc+"><meta name="robots" content="noindex,nofollow">
 <style>
   :root{
     --bg:#FAF9F3; --surface:#FFFFFF; --surface-2:#F5F5EE;
@@ -155,6 +156,24 @@
     .draft-banner{align-items:stretch; flex-direction:column; gap:14px; padding:15px;}
     .draft-banner button{width:100%;}
   }
+#jump{margin:16px 0;width:100%;font:500 16px Inter,sans-serif;border:1px solid var(--line);padding:12px;border-radius:6px;background:white;color:var(--ink)}
+details{padding:15px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}summary{font-weight:600;cursor:pointer}details[open] summary{margin-bottom:18px}details p{white-space:pre-wrap}button:disabled{opacity:.5}button{max-width:100%;overflow-wrap:anywhere}.wizard-nav{flex-wrap:wrap}.draft-banner[hidden]{display:none!important}input,textarea{font-size:16px!important}.chip{white-space:normal!important}#draftIntro[hidden]{display:none}
+[hidden]{display:none!important}
+:root{--accent:#ecff29;--accent-soft:#f6ffad}
+.topbar-inner{padding:0}#sections{position:relative;margin:20px 0 16px;z-index:5}
+#jump,.more-toggle,summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer;min-height:44px;text-align:left}
+summary::-webkit-details-marker{display:none}
+#jump,.more-toggle,#choices button{font:500 15px/1.4 Inter,sans-serif;color:var(--ink);padding:11px 16px;border:1px solid var(--line-strong);border-radius:5px}
+#jump{margin:0;background:transparent}
+#jump::after,.more-toggle::after,summary::after{content:"";width:18px;height:18px;flex:0 0 18px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 7l6 6 6-6' fill='none' stroke='%2311120f' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");transition:transform .16s}
+#jump[aria-expanded=true]::after,.more-toggle[aria-expanded=true]::after,details[open]>summary::after{transform:rotate(180deg)}
+#choices{position:absolute;top:calc(100% + 6px);left:0;right:0;overflow:auto;max-height:min(44dvh,360px);overscroll-behavior:contain;padding:6px;background:white;border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 28px #11120f18}
+#choices button{display:block;width:100%;border:none;text-align:left;background:transparent;cursor:pointer;padding:9px 10px}
+#choices button:is(:focus,:hover),#jump:hover,.more-toggle:hover{background:var(--surface-2)}
+#choices button[aria-current=step],.chip[aria-pressed=true]{background:var(--accent);border-color:var(--accent)}
+#choices button:focus-visible,#jump:focus-visible,.more-toggle:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+.btn-primary,.btn-primary:hover{box-shadow:none}
+@media(max-width:600px){#choices button{min-height:44px}#jump,.more-toggle{font-size:14px;padding:11px 12px;gap:8px}.more-toggle{margin-top:16px}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap">
 </head>
@@ -162,17 +181,17 @@
 
 <div class="topbar">
   <div class="topbar-inner">
-    <div class="eyebrow">Студия 12</div>
-    <h1>Бриф для нового проекта</h1>
+    <div class="eyebrow">Студия 12　 /　 Таганрог</div>
+    <h1>Party Bus · Бриф</h1>
     <div class="progress-row">
       <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
-      <div class="step-count" id="stepCount">1 / 14</div>
+      <div class="step-count" id="stepCount">1 / 5</div>
     </div>
   </div>
 </div>
 
 <div class="wrap">
-  <p class="intro" id="draftIntro">Отвечайте только на то, что важно именно вам — остальное можно пропустить, мы уточним на созвоне. Обычно это занимает 3–5 минут.</p>
+  <p class="intro" id="draftIntro">Расскажите, как вы видите запуск Party Bus. Вопросы можно пропускать. Черновик хранится в этом браузере. В конце вы проверите ответы и сами решите, когда отправить их Студии.</p>
   <div class="draft-banner" id="draftBanner" role="status" hidden>
     <div class="draft-copy">
       <span class="draft-marker" aria-hidden="true"></span>
@@ -184,10 +203,10 @@
     <button type="button" id="clearDraftBtn">Очистить и начать заново</button>
   </div>
 
-  <div id="stepHost"></div>
+  <nav id="sections" aria-label="Разделы брифа"><button id="jump" aria-expanded="false" aria-controls="choices"></button><div id="choices" hidden></div></nav><div id="stepHost"></div>
 </div>
 
-<div class="status-msg" id="statusMsg"></div>
+<div class="status-msg" id="statusMsg" role="status"></div>
 
 <script>
 (function(){
@@ -196,206 +215,11 @@
   // Публичная страница отправляет бриф через защищённую серверную функцию.
   var BRIEF_API_URL = "https://smm-brief-form-studio12-api.vercel.app/api/send-brief";
   var STUDIO_TG_USERNAME = "nadenka_nadushca"; // запасной вариант, если авто-отправка не сработает
-  var DRAFT_KEY = "studio12_brief_draft_v2";
+  var DRAFT_KEY = "studio12_partybus_v2";
 
   // ---- data model -------------------------------------------------
   // field types: text, textarea, chips (multi), chips-single
-  var STEPS = [
-    { id:"proj", title:"Проект и контакты",
-      subtitle:"Основное — чтобы мы могли с вами связаться и понимать контекст.",
-      essential:[
-        { id:"proj_name", label:"Название проекта или бренда", type:"text", placeholder:"например, «Кофейня Заря»" },
-        { id:"proj_contact", label:"Как с вами удобно связаться", type:"text", placeholder:"телефон, Telegram или email" }
-      ],
-      more:[
-        { id:"proj_field", label:"Сфера деятельности", type:"chips", allowOther:true, options:["услуги","товары","обучение","личный бренд","общепит","красота и здоровье"] },
-        { id:"proj_links", label:"Сайт или соцсети", type:"text", placeholder:"ссылка" },
-        { id:"proj_decider", label:"Кто принимает финальные решения", type:"text" },
-        { id:"proj_provider", label:"Кто будет присылать материалы и утверждать посты", type:"text" }
-      ]
-    },
-    { id:"goals", title:"Цели работы",
-      subtitle:"Если пока сложно сформулировать — доверьте это нам, разберёмся на созвоне.",
-      gate:{ id:"goals_gate", q:"Насколько цели уже сформулированы", opts:[
-        {v:"self", l:"уже сформулированы — отвечу сам"},
-        {v:"draft", l:"есть черновик, нужно доработать"},
-        {v:"studio", l:"хочу, чтобы Студия помогла сформулировать цели"}
-      ]},
-      essential:[
-        { id:"goals_want", label:"Что важнее всего получить от SMM", type:"chips", allowOther:true, options:["узнаваемость","заявки","продажи","доверие","экспертность","прогрев аудитории"] }
-      ],
-      more:[
-        { id:"goals_priority", label:"Что нужно решить в первую очередь", type:"textarea" },
-        { id:"goals_pain", label:"Что сейчас не устраивает", type:"textarea" },
-        { id:"goals_success", label:"Как вы поймёте, что работа дала результат", type:"textarea" }
-      ]
-    },
-    { id:"product", title:"Продукт или услуга",
-      subtitle:"Только суть — детали можно оставить нам.",
-      gate:{ id:"product_gate", q:"Насколько информация о продукте уже готова", opts:[
-        {v:"self", l:"уже готова — отвечу сам"},
-        {v:"draft", l:"есть черновик, нужно доработать"},
-        {v:"studio", l:"хочу, чтобы Студия помогла описать продукт"}
-      ]},
-      essential:[
-        { id:"product_what", label:"Что вы продаёте или продвигаете", type:"textarea", placeholder:"в двух словах" }
-      ],
-      more:[
-        { id:"product_forwhom", label:"Для кого это", type:"textarea" },
-        { id:"product_value", label:"В чём главная ценность продукта или услуги", type:"textarea" },
-        { id:"product_why", label:"Почему клиент выбирает вас", type:"textarea" },
-        { id:"product_strengths", label:"Какие есть сильные стороны", type:"textarea" },
-        { id:"product_weak", label:"Какие есть слабые места или ограничения", type:"textarea" },
-        { id:"product_notpromise", label:"Что важно не обещать", type:"textarea" },
-        { id:"product_season", label:"Есть ли сезонность, сроки, акции, запуски", type:"textarea" }
-      ]
-    },
-    { id:"aud", title:"Аудитория",
-      subtitle:"Общего описания достаточно — можно без деталей.",
-      gate:{ id:"aud_gate", q:"Насколько аудитория уже описана", opts:[
-        {v:"self", l:"уже описана — отвечу сам"},
-        {v:"draft", l:"есть черновое понимание"},
-        {v:"studio", l:"хочу, чтобы Студия исследовала и описала аудиторию"}
-      ]},
-      essential:[
-        { id:"aud_who", label:"Кто ваша основная аудитория", type:"textarea", placeholder:"например: женщины 25–40, интересуются здоровым образом жизни" }
-      ],
-      more:[
-        { id:"aud_needs", label:"Потребности, боли, сомнения и желания аудитории", type:"textarea" },
-        { id:"aud_knows", label:"Что аудитория уже знает о продукте", type:"textarea" },
-        { id:"aud_explain", label:"Что аудитории нужно объяснить", type:"textarea" },
-        { id:"aud_objections", label:"Какие возражения чаще всего возникают", type:"textarea" }
-      ]
-    },
-    { id:"comp", title:"Конкуренты и ориентиры",
-      subtitle:"Этот раздел можно смело пропустить, если пока не думали об этом.",
-      gate:{ id:"comp_gate", q:"Насколько конкуренты уже известны", opts:[
-        {v:"self", l:"уже известны — отвечу сам"},
-        {v:"draft", l:"есть частичный список"},
-        {v:"studio", l:"хочу, чтобы Студия провела базовый анализ конкурентов"}
-      ]},
-      essential:[],
-      more:[
-        { id:"comp_list", label:"Прямые и косвенные конкуренты", type:"textarea" },
-        { id:"comp_like", label:"Кто вам нравится по контенту", type:"textarea" },
-        { id:"comp_dislike", label:"Кто не нравится и почему", type:"textarea" },
-        { id:"comp_avoid", label:"Что точно не хочется повторять", type:"textarea" }
-      ]
-    },
-    { id:"plat", title:"Площадки и форматы",
-      subtitle:"Выберите чипсами — можно несколько.",
-      essential:[
-        { id:"plat_where", label:"Где нужно вести контент", type:"chips", options:["Instagram","Telegram","VK","сайт / блог","другое"] },
-        { id:"plat_formats", label:"Какие форматы нужны", type:"chips", options:["посты","сторис","карусели","короткие видео","статьи"] }
-      ],
-      more:[
-        { id:"plat_active", label:"Какие площадки уже активны", type:"text" },
-        { id:"plat_fromzero", label:"Где нужно начать с нуля", type:"text" }
-      ]
-    },
-    { id:"content", title:"Контент и темы",
-      subtitle:"Если тем пока нет — поручите нам, придумаем рубрикатор.",
-      gate:{ id:"content_gate", q:"Насколько темы и рубрики готовы", opts:[
-        {v:"self", l:"уже готовы — отвечу сам"},
-        {v:"draft", l:"есть черновые идеи"},
-        {v:"studio", l:"хочу, чтобы Студия предложила темы и рубрики"}
-      ]},
-      essential:[
-        { id:"content_musthave", label:"О чём точно нужно рассказывать", type:"textarea" }
-      ],
-      more:[
-        { id:"content_biz", label:"Какие темы важны для бизнеса", type:"textarea" },
-        { id:"content_aud", label:"Какие темы важны для аудитории", type:"textarea" },
-        { id:"content_forbidden", label:"Какие темы нельзя затрагивать", type:"textarea" },
-        { id:"content_faq", label:"Какие вопросы клиенты задают чаще всего", type:"textarea" },
-        { id:"content_rubrics", label:"Есть ли уже готовые рубрики", type:"textarea" }
-      ]
-    },
-    { id:"tov", title:"Tone of Voice",
-      subtitle:"Пара чипсов — и мы уже почувствуем интонацию бренда.",
-      essential:[
-        { id:"tov_voice", label:"Каким должен быть голос бренда", type:"chips", options:["спокойный","экспертный","дружелюбный","простой","дерзкий","вдохновляющий","официальный","тёплый"] },
-        { id:"tov_humor", label:"Можно ли использовать юмор", type:"chips-single", options:["да","нет"] }
-      ],
-      more:[
-        { id:"tov_avoid", label:"Как бренд не должен звучать", type:"textarea" },
-        { id:"tov_forbidden_words", label:"Какие слова, фразы и формулировки нельзя использовать", type:"textarea" },
-        { id:"tov_examples", label:"Примеры текстов, которые нравятся или не нравятся", type:"textarea" }
-      ]
-    },
-    { id:"visual", title:"Визуальный стиль",
-      subtitle:"Если стиля ещё нет — так и отметьте, разработаем направление.",
-      gate:{ id:"visual_gate", q:"Насколько визуальный стиль готов", opts:[
-        {v:"self", l:"уже готов — отвечу сам"},
-        {v:"draft", l:"есть отдельные элементы"},
-        {v:"studio", l:"хочу, чтобы Студия разработала визуальное направление"}
-      ]},
-      essential:[
-        { id:"visual_brandbook", label:"Есть ли брендбук или визуальные правила", type:"chips-single", options:["да","нет"] },
-        { id:"visual_need", label:"Что нужно в визуальном направлении", type:"chips", options:["иллюстрации","дизайн карточек","карусели","обложки"] }
-      ],
-      more:[
-        { id:"visual_colors", label:"Какие цвета, шрифты и элементы уже используются", type:"textarea" },
-        { id:"visual_like", label:"Какие визуалы нравятся", type:"textarea" },
-        { id:"visual_dislike", label:"Какие визуалы не нравятся", type:"textarea" }
-      ]
-    },
-    { id:"materials", title:"Материалы клиента",
-      subtitle:"Если материалов пока нет — переходите дальше, пришлёте позже.",
-      essential:[],
-      more:[
-        { id:"materials_have", label:"Какие материалы уже есть", type:"textarea" },
-        { id:"materials_links", label:"Ссылки на материалы", type:"textarea" },
-        { id:"materials_canuse", label:"Что можно использовать", type:"textarea" },
-        { id:"materials_cantuse", label:"Что нельзя использовать", type:"textarea" },
-        { id:"materials_hide", label:"Нужно ли скрывать личные данные, цены, имена или внутренние материалы", type:"textarea" }
-      ]
-    },
-    { id:"restrict", title:"Ограничения и запреты",
-      subtitle:"Главное — что точно нельзя. Остальное можно пропустить.",
-      essential:[
-        { id:"restrict_cantwrite", label:"Что точно нельзя", type:"chips", allowOther:true, options:["упоминать конкурентов","обещать быстрые результаты","нецензурная лексика","публиковать без согласования"] }
-      ],
-      more:[
-        { id:"restrict_cantshow", label:"Что нельзя показывать", type:"textarea" },
-        { id:"restrict_sensitive", label:"Какие темы чувствительные", type:"textarea" },
-        { id:"restrict_approve", label:"Какие утверждения нужно согласовывать отдельно", type:"textarea" },
-        { id:"restrict_factchecker", label:"Кто проверяет факты", type:"text" }
-      ]
-    },
-    { id:"delegate", title:"Что нужно поручить Студии",
-      subtitle:"Отметьте чипсами всё, что хотите переложить на нас.",
-      essential:[
-        { id:"delegate_tasks", label:"Что нужно сделать", type:"chips", options:["аудит текущего контента","анализ аудитории","анализ конкурентов","позиционирование","Tone of Voice","визуальное направление","рубрикатор"] }
-      ],
-      more:[
-        { id:"delegate_client", label:"Что клиент готовит сам", type:"textarea" },
-        { id:"delegate_together", label:"Что нужно разработать совместно", type:"textarea" },
-        { id:"delegate_studio", label:"Что полностью поручается Студии", type:"textarea" }
-      ]
-    },
-    { id:"priority", title:"Приоритеты и сроки",
-      subtitle:"Примерно — этого достаточно, чтобы начать планировать.",
-      essential:[
-        { id:"priority_first", label:"Что нужно сделать первым", type:"text" },
-        { id:"priority_count", label:"Сколько публикаций нужно примерно", type:"text" }
-      ],
-      more:[
-        { id:"priority_deadlines", label:"Дедлайны, даты запусков, мероприятий или акций", type:"textarea" },
-        { id:"priority_period", label:"На какой период нужен контент", type:"text" },
-        { id:"priority_frequency", label:"Как часто удобно согласовывать материалы", type:"text" },
-        { id:"priority_contact", label:"Кто будет быстро отвечать на вопросы", type:"text" }
-      ]
-    },
-    { id:"final", title:"Финальный комментарий",
-      subtitle:"Необязательно — только если есть что добавить.",
-      essential:[
-        { id:"final_comment", label:"Дополнительные пожелания, ссылки, мысли или вопросы", type:"textarea" }
-      ],
-      more:[]
-    }
-  ];
-
+  var STEPS = [{"id": "s0", "title": "Проект", "subtitle": "Начнём с главного. Вопросы можно пропускать, если ответа пока нет.", "essential": [{"id": "proj_contact", "label": "Как к вам обращаться и где удобнее связаться?", "type": "text", "placeholder": "Имя и Telegram, телефон или почта"}, {"id": "q1", "label": "На каком этапе сейчас автобус и когда он будет полностью готов?", "type": "textarea", "placeholder": "Например: переоборудуем, к выезду готовы с такой-то даты"}, {"id": "q2", "label": "Кто ещё в проекте и за кем последнее слово?", "type": "text", "placeholder": ""}, {"id": "q3", "label": "Что для вас главное в первые три месяца?", "type": "chips", "allowOther": true, "options": ["Продать ночные рейсы", "Собрать заказы на аренду", "И то и другое"]}], "more": []}, {"id": "s1", "title": "Аренда под праздник", "subtitle": "Автобус целиком для одной компании: девичник, день рождения, корпоратив.", "essential": [{"id": "q4", "label": "Сколько стоит заказать автобус целиком?", "type": "textarea", "placeholder": "За час или за вечер, есть ли минимальное время"}, {"id": "q5", "label": "Что входит в эту цену, а за что доплачивают?", "type": "textarea", "placeholder": "Диджей, бар, кальяны, вынос звука на улицу"}, {"id": "q6", "label": "Сколько гостей помещается и сколько из них за столами?", "type": "text", "placeholder": ""}, {"id": "q7", "label": "Можно ли брать автобус днём, и куда вы готовы выезжать из Таганрога?", "type": "textarea", "placeholder": ""}], "more": []}, {"id": "s2", "title": "Ночной рейс", "subtitle": "Вечеринка по билетам, которую вы проводите сами.", "essential": [{"id": "q8", "label": "Как выглядит рейс?", "type": "textarea", "placeholder": "Где посадка, сколько длится, где остановки и где всё заканчивается"}, {"id": "q9", "label": "Сколько стоит билет на танцпол и сколько VIP-стол, что в них входит?", "type": "textarea", "placeholder": ""}, {"id": "q10", "label": "Что показала предпродажа первых 20 билетов?", "type": "textarea", "placeholder": "Сколько написали, сколько оплатили, что спрашивали"}], "more": []}, {"id": "s3", "title": "Продажи и съёмки", "subtitle": "Определим, где искать гостей и что можно показать уже сейчас.", "essential": [{"id": "q11", "label": "Как сейчас бронируют и оплачивают, кто подтверждает заказ?", "type": "textarea", "placeholder": ""}, {"id": "q12", "label": "Где у вас уже есть подписчики?", "type": "chips", "allowOther": true, "options": ["ВКонтакте", "Telegram", "Instagram", "Авито", "Пока нигде"]}, {"id": "q13", "label": "Что можно снять уже сейчас и кто готов быть в кадре?", "type": "textarea", "placeholder": "Салон, переоборудование, диджеи, команда"}], "more": []}, {"id": "s4", "title": "Ограничения и помощь", "subtitle": "Последний раздел. После него можно проверить и изменить любой ответ.", "essential": [{"id": "q14", "label": "Чего точно нельзя обещать или показывать?", "type": "textarea", "placeholder": "По закону, по безопасности, по вашему вкусу"}, {"id": "q15", "label": "Кто из диджеев, площадок или блогеров готов поддержать запуск бесплатно или по бартеру?", "type": "textarea", "placeholder": "Имена или ссылки"}, {"id": "q16", "label": "Ссылки на фото, видео и всё, о чём мы не спросили", "type": "textarea", "placeholder": ""}], "more": []}];
   // ---- central state -------------------------------------------------
   var state = {};   // fieldId -> string | array
   var otherOn = {};  // fieldId -> bool, whether "свой вариант" input is open
@@ -503,9 +327,11 @@
 
   function renderStep(){
     host.innerHTML = "";
+    document.getElementById("draftIntro").hidden=currentStep!==0;
+    refreshMenu();
     if(currentStep >= STEPS.length){ renderReview(); return; }
     var sec = STEPS[currentStep];
-    progressFill.style.width = Math.round((currentStep/STEPS.length)*100) + "%";
+    progressFill.style.width = Math.round(((currentStep+1)/STEPS.length)*100) + "%";
     stepCount.textContent = (currentStep+1) + " / " + STEPS.length;
 
     var card = document.createElement("div"); card.className = "card";
@@ -534,7 +360,7 @@
         var body = document.createElement("div"); body.className = "more-body"; body.hidden = !moreOpen[sec.id];
         sec.more.forEach(function(f){ body.appendChild(makeField(f)); });
         function updateToggleLabel(){
-          toggle.textContent = moreOpen[sec.id] ? "Скрыть" : "Показать ещё вопросы (необязательно)";
+          toggle.textContent = "Дополнительные вопросы ("+sec.more.length+")";toggle.setAttribute("aria-expanded",String(!body.hidden));
         }
         updateToggleLabel();
         toggle.addEventListener("click", function(){
@@ -601,10 +427,10 @@
     var nav = document.createElement("div"); nav.className = "wizard-nav";
     if(currentStep > 0){
       var back = document.createElement("button"); back.type = "button"; back.className = "btn btn-secondary"; back.textContent = "Назад";
-      back.addEventListener("click", function(){ currentStep--; renderStep(); window.scrollTo(0,0); });
+      back.addEventListener("click", function(){ currentStep--; saveDraft(); renderStep(); window.scrollTo(0,0); });
       nav.appendChild(back);
     }
-    var next = document.createElement("button"); next.type = "button"; next.className = "btn btn-primary"; next.textContent = currentStep === STEPS.length-1 ? "Проверить и отправить" : "Далее";
+    var next = document.createElement("button"); next.type = "button"; next.className = "btn btn-primary"; next.textContent = currentStep === STEPS.length-1 ? "Проверить ответы" : "Далее";
     next.addEventListener("click", function(){ currentStep++; saveDraft(); renderStep(); window.scrollTo(0,0); });
     nav.appendChild(next);
     card.appendChild(nav);
@@ -639,9 +465,9 @@
   }
 
   function compileMarkdown(){
-    var projectName = (state["proj_name"] || "").trim() || "Без названия";
+    var projectName = (state["proj_name"] || "").trim() || "Party Bus";
     var lines = [];
-    lines.push("# Бриф заказчика: " + projectName);
+    lines.push("# Party Bus · Таганрог · Бриф заказчика: " + projectName);
     lines.push("");
     lines.push("Дата заполнения: " + today());
     lines.push("");
@@ -676,7 +502,7 @@
     var card = document.createElement("div"); card.className = "card";
     var head = document.createElement("div"); head.className = "step-head";
     var eyebrow = document.createElement("div"); eyebrow.className = "step-eyebrow"; eyebrow.textContent = "Проверка";
-    var h2 = document.createElement("h2"); h2.textContent = "Всё готово";
+    var h2 = document.createElement("h2"); h2.textContent = "Ваши ответы";
     head.appendChild(eyebrow); head.appendChild(h2);
     var sub = document.createElement("p"); sub.className = "step-subtitle";
     sub.textContent = "Можно вернуться и что-то поправить, а можно отправить как есть.";
@@ -695,10 +521,21 @@
     var t2 = document.createElement("div"); t2.className = "review-tile";
     t2.innerHTML = "<b>" + delegated + "</b><span>поручено Студии</span>";
     stats.appendChild(t1); stats.appendChild(t2);
-    card.appendChild(stats);
+    var count=0;
+    STEPS.forEach(function(s,i){
+      var d=document.createElement("details"), title=document.createElement("summary");
+      d.appendChild(title);var n=0;
+      allFieldsOf(s).forEach(function(f){
+        var v=fieldValue(f);if(!v.length)return;n++;count++;
+        var q=document.createElement("b"),p=document.createElement("p");q.textContent=f.label;p.textContent=fmtVal(v);d.append(q,p);
+      });
+      title.textContent=(i+1)+". "+s.title+" · "+n+"/"+allFieldsOf(s).length;
+      var edit=document.createElement("button");edit.className="btn btn-secondary";edit.textContent="Изменить";edit.onclick=function(){moreOpen[s.id]=true;currentStep=i;saveDraft();renderStep();window.scrollTo(0,0)};d.appendChild(edit);card.appendChild(d);
+    });
+    t2.innerHTML="<b>"+count+"</b><span>ответов</span>";card.insertBefore(stats,head.nextSibling);
 
     var note = document.createElement("p"); note.className = "review-note";
-    note.textContent = "«Отправить бриф» пришлёт файл .md напрямую Студии 12 — заказчику ничего скачивать и прикреплять не нужно. Если по какой-то причине не получится — нажмите «Скопировать бриф» или «Скачать бриф (.md)» и отправьте вручную в Telegram @" + STUDIO_TG_USERNAME + ".";
+    note.textContent = count?"Нажмите «Отправить бриф» и дождитесь подтверждения. Если отправка не пройдёт, скачайте файл и передайте его в Telegram @"+STUDIO_TG_USERNAME+".":"Заполните хотя бы один раздел. Нажмите на его название и выберите «Изменить».";
     card.appendChild(note);
 
     var actions = document.createElement("div"); actions.className = "wizard-nav";
@@ -717,7 +554,7 @@
     copy.addEventListener("click", onCopy);
     var dl = document.createElement("button"); dl.type = "button"; dl.className = "btn btn-secondary btn-wide"; dl.textContent = "Скачать бриф (.md)";
     dl.addEventListener("click", onDownload);
-    actions2.appendChild(send); actions2.appendChild(copy); actions2.appendChild(dl);
+    send.disabled=copy.disabled=dl.disabled=!count;actions2.appendChild(send); actions2.appendChild(copy); actions2.appendChild(dl);
     card.appendChild(actions2);
 
     host.appendChild(card);
@@ -725,7 +562,7 @@
 
   // ---- draft persistence -------------------------------------------------
   function saveDraft(){
-    try{ localStorage.setItem(DRAFT_KEY, JSON.stringify({ state:state, currentStep:currentStep })); }catch(e){}
+    try{ localStorage.setItem(DRAFT_KEY, JSON.stringify({ state:state, currentStep:currentStep })); }catch(e){showStatus("Черновик не сохраняется. Не закрывайте страницу до скачивания ответов.",0)}
   }
 
   function loadDraft(){
@@ -738,7 +575,7 @@
     }catch(e){ return false; }
   }
 
-  function clearDraft(){
+  function clearDraft(){ if(!confirm("Удалить все ответы из этого браузера?"))return;
     try{ localStorage.removeItem(DRAFT_KEY); }catch(e){}
     location.reload();
   }
@@ -755,6 +592,32 @@
   }
 
   var draftRestored = loadDraft();
+  Object.keys(state).forEach(k=>{if(k.endsWith("__other")&&state[k])otherOn[k.slice(0,-7)]=true});
+  if(!Object.keys(state).length){currentStep=0;draftRestored=false;}
+  const trigger=document.getElementById("jump"),choices=document.getElementById("choices"),navRoot=document.getElementById("sections");
+  const labels=STEPS.map((s,i)=>String(i+1).padStart(2,"0")+"　"+s.title).concat("Проверить ответы");
+  function closeMenu(){choices.hidden=true;trigger.setAttribute("aria-expanded","false")}
+  function refreshMenu(){
+    closeMenu();trigger.textContent=labels[currentStep];
+    Array.from(choices.children).forEach((o,i)=>o.setAttribute("aria-current",i===currentStep?"step":"false"));
+  }
+  labels.forEach((label,i)=>{
+    const opt=document.createElement("button");opt.textContent=label;
+    opt.onclick=()=>{currentStep=i;saveDraft();renderStep();trigger.focus();window.scrollTo(0,0)};
+    choices.appendChild(opt);
+    if(STEPS[i]?.more.some(f=>fieldValue(f).length))moreOpen[STEPS[i].id]=true;
+  });
+  function openMenu(){choices.hidden=false;trigger.setAttribute("aria-expanded","true");choices.children[currentStep].focus({preventScroll:true});choices.scrollTop=choices.children[currentStep].offsetTop-choices.clientHeight/2}
+  trigger.onclick=()=>choices.hidden?openMenu():closeMenu();
+  navRoot.onkeydown=e=>{
+    if(e.key==="Escape"){closeMenu();trigger.focus();return}
+    if(!["ArrowDown","ArrowUp","Home","End"].includes(e.key))return;
+    e.preventDefault();if(choices.hidden)return openMenu();
+    const i=Array.from(choices.children).indexOf(document.activeElement);
+    choices.children[e.key==="Home"?0:e.key==="End"?labels.length-1:(i+(e.key==="ArrowDown"?1:-1)+labels.length)%labels.length].focus()
+  };
+  document.addEventListener("click",e=>{if(!navRoot.contains(e.target))closeMenu()});
+  navRoot.addEventListener("focusout",e=>{if(e.relatedTarget&&!navRoot.contains(e.relatedTarget))closeMenu()});
   if(draftRestored){ document.getElementById("draftBanner").hidden = false; }
   document.getElementById("clearDraftBtn").addEventListener("click", clearDraft);
 
@@ -768,7 +631,7 @@
   function onDownload(){
     try{
       var md = compileMarkdown();
-      var projectName = (state["proj_name"] || "без-названия").replace(/[^a-zA-Zа-яА-ЯёЁ0-9]+/g,"-");
+      var projectName = (state["proj_name"] || "Party-Bus").replace(/[^a-zA-Zа-яА-ЯёЁ0-9]+/g,"-");
       var filename = "Бриф_" + projectName + "_" + today().split(".").join("-") + ".md";
       var blob = new Blob([md], { type:"text/markdown;charset=utf-8" });
       var url = URL.createObjectURL(blob);
@@ -814,7 +677,7 @@
     var md, projectName, contact, delegatedTitles, caption, filename;
     try{
       md = compileMarkdown();
-      projectName = (state["proj_name"] || "").trim() || "без названия";
+      projectName = (state["proj_name"] || "").trim() || "Party Bus";
       contact = (state["proj_contact"] || "").trim() || "не указано";
       delegatedTitles = [];
       STEPS.forEach(function(sec){ if(sec.gate && state[sec.gate.id] === "studio") delegatedTitles.push(sec.title); });
@@ -833,7 +696,7 @@
       var res = await fetch(BRIEF_API_URL, {
         method:"POST",
         headers:{ "Content-Type":"application/json" },
-        body:JSON.stringify({ markdown:md, filename:filename, caption:caption })
+        signal:AbortSignal.timeout(18000),body:JSON.stringify({ markdown:md, filename:filename, caption:caption })
       });
       var data = null;
       try{ data = await res.json(); }catch(parseErr){ /* ignore, handled below */ }
@@ -861,3 +724,4 @@
 </script>
 </body>
 </html>
+
